@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/character.dart';
 import '../providers/character_provider.dart';
+import '../utils/constant_values.dart';
 import '../widgets/widgets.dart' as widgets;
 import 'character_detail_screen.dart';
 
@@ -41,6 +42,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: MyColors.darkBg,
       appBar: AppBar(
         title: const Text('Favorites'),
       ),
@@ -120,14 +122,14 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   Future<List<Character>> _loadCharactersWithEdits(List<int> favoriteIds) async {
     final provider = context.read<CharacterProvider>();
     final List<Character> characters = [];
-    
+
     for (final id in favoriteIds) {
       final character = await provider.getCharacter(id);
       if (character != null) {
         characters.add(character);
       }
     }
-    
+
     return characters;
   }
 }

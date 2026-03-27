@@ -114,7 +114,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     horizontal: 16,
                     vertical: 8,
                   ),
-                  color: Colors.grey[100],
+                  decoration: BoxDecoration(
+                    color: MyColors.darkSurface,
+                    border: Border(
+                      bottom: BorderSide(color: MyColors.primary.withOpacity(0.3)),
+                    ),
+                  ),
                   child: Row(
                     children: [
                       Expanded(
@@ -166,6 +171,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       await provider.loadCharacters();
                     }
                   },
+                  color: MyColors.primary,
+                  backgroundColor: MyColors.darkSurface,
                   child: _buildCharacterList(provider),
                 ),
               ),
@@ -183,10 +190,11 @@ class _HomeScreenState extends State<HomeScreen> {
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: Chip(
-        label: Text(label, style: const TextStyle(fontSize: 12)),
-        deleteIcon: const Icon(Icons.close, size: 16),
+        label: Text(label, style: const TextStyle(fontSize: 12, color: MyColors.textPrimary)),
+        deleteIcon: const Icon(Icons.close, size: 16, color: MyColors.textSecondary),
         onDeleted: onRemoved,
-        backgroundColor: Colors.blue[100],
+        backgroundColor: MyColors.primary.withOpacity(0.3),
+        side: BorderSide(color: MyColors.primary.withOpacity(0.5)),
       ),
     );
   }
@@ -257,6 +265,9 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         ListView.builder(
           controller: _scrollController,
+          padding: provider.isOffline
+              ? const EdgeInsets.only(top: 50)
+              : EdgeInsets.zero,
           itemCount: provider.characters.length + 1,
           itemBuilder: (context, index) {
             if (index == provider.characters.length) {
@@ -289,16 +300,21 @@ class _HomeScreenState extends State<HomeScreen> {
                   horizontal: 16,
                   vertical: 8,
                 ),
-                color: Colors.orange[100],
+                decoration: BoxDecoration(
+                  color: MyColors.darkSurface,
+                  border: Border(
+                    bottom: BorderSide(color: Colors.orange.withOpacity(0.5)),
+                  ),
+                ),
                 child: Row(
                   children: [
-                    Icon(Icons.wifi_off, color: Colors.orange[800], size: 20),
+                    Icon(Icons.wifi_off, color: Colors.orange[400], size: 20),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         provider.errorMessage ?? 'Offline mode',
-                        style: TextStyle(
-                          color: Colors.orange[900],
+                        style: const TextStyle(
+                          color: MyColors.textSecondary,
                           fontSize: 12,
                         ),
                       ),

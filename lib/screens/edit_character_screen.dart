@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/models.dart';
 import '../providers/character_provider.dart';
+import '../utils/constant_values.dart';
 
 /// Screen for editing character details locally
 class EditCharacterScreen extends StatefulWidget {
@@ -48,7 +49,7 @@ class _EditCharacterScreenState extends State<EditCharacterScreen> {
 
   void _setupListeners() {
     void onChanged() => setState(() => _hasChanges = true);
-    
+
     _nameController.addListener(onChanged);
     _statusController.addListener(onChanged);
     _speciesController.addListener(onChanged);
@@ -74,7 +75,7 @@ class _EditCharacterScreenState extends State<EditCharacterScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     final provider = context.read<CharacterProvider>();
-    
+
     final edit = LocalEdit(
       characterId: widget.characterId,
       name: _nameController.text.trim(),
@@ -91,9 +92,17 @@ class _EditCharacterScreenState extends State<EditCharacterScreen> {
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Changes saved successfully'),
-          backgroundColor: Colors.green,
+        SnackBar(
+          content: const Text(
+            'Changes saved successfully',
+            style: TextStyle(color: MyColors.textPrimary, fontWeight: FontWeight.w500),
+          ),
+          backgroundColor: MyColors.primary,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          duration: const Duration(seconds: 2),
         ),
       );
       Navigator.pop(context);
@@ -104,6 +113,7 @@ class _EditCharacterScreenState extends State<EditCharacterScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        backgroundColor: MyColors.darkCard,
         title: const Text('Reset to Original'),
         content: const Text(
           'Are you sure you want to discard all changes and reset to the original data?',
@@ -115,7 +125,7 @@ class _EditCharacterScreenState extends State<EditCharacterScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            style: TextButton.styleFrom(foregroundColor: MyColors.dead),
             child: const Text('Reset'),
           ),
         ],
@@ -125,11 +135,20 @@ class _EditCharacterScreenState extends State<EditCharacterScreen> {
     if (confirmed == true && mounted) {
       final provider = context.read<CharacterProvider>();
       await provider.resetEdit(widget.characterId);
-      
+
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Reset to original data'),
+          SnackBar(
+            content: const Text(
+              'Reset to original data',
+              style: TextStyle(color: MyColors.textPrimary, fontWeight: FontWeight.w500),
+            ),
+            backgroundColor: MyColors.darkSurface,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+            duration: const Duration(seconds: 2),
           ),
         );
         Navigator.pop(context);
@@ -140,6 +159,7 @@ class _EditCharacterScreenState extends State<EditCharacterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: MyColors.darkBg,
       appBar: AppBar(
         title: const Text('Edit Character'),
         actions: [
@@ -211,11 +231,12 @@ class _EditCharacterScreenState extends State<EditCharacterScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            Text(
+            const Text(
               'Note: Changes are stored locally and will override the API data.',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Colors.grey[600],
-                  ),
+              style: TextStyle(
+                color: MyColors.textMuted,
+                fontSize: 12,
+              ),
               textAlign: TextAlign.center,
             ),
           ],
@@ -232,10 +253,13 @@ class _EditCharacterScreenState extends State<EditCharacterScreen> {
   }) {
     return TextFormField(
       controller: controller,
+      style: const TextStyle(color: MyColors.textPrimary),
       decoration: InputDecoration(
         labelText: label,
-        prefixIcon: Icon(icon),
+        labelStyle: const TextStyle(color: MyColors.textSecondary),
+        prefixIcon: Icon(icon, color: MyColors.primary),
         helperText: helperText,
+        helperStyle: const TextStyle(color: MyColors.textMuted, fontSize: 11),
         border: const OutlineInputBorder(),
       ),
       validator: (value) {

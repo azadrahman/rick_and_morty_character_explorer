@@ -1,3 +1,4 @@
+import 'package:character_explorer/utils/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/character_provider.dart';
@@ -13,40 +14,11 @@ class CharacterExplorerApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(
-          create: (_) => CharacterProvider(),
-        ),
-      ],
+      providers: [ChangeNotifierProvider(create: (_) => CharacterProvider())],
       child: MaterialApp(
         title: 'Rick & Morty Character Explorer',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.green,
-            brightness: Brightness.light,
-          ),
-          useMaterial3: true,
-          appBarTheme: const AppBarTheme(
-            centerTitle: true,
-            elevation: 0,
-          ),
-          cardTheme: CardThemeData(
-            elevation: 2,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
-          inputDecorationTheme: InputDecorationTheme(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 12,
-            ),
-          ),
-        ),
+        theme: AppTheme.darkTheme,
         home: const HomeScreen(),
         onGenerateRoute: (settings) {
           switch (settings.name) {
@@ -57,7 +29,8 @@ class CharacterExplorerApp extends StatelessWidget {
             case '/character':
               final characterId = settings.arguments as int;
               return MaterialPageRoute(
-                builder: (context) => CharacterDetailScreen(characterId: characterId),
+                builder: (context) =>
+                    CharacterDetailScreen(characterId: characterId),
               );
             default:
               return null;

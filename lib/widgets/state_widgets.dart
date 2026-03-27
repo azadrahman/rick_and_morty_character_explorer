@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../utils/constant_values.dart';
 
 /// Loading indicator widget
 class LoadingWidget extends StatelessWidget {
@@ -12,12 +13,17 @@ class LoadingWidget extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const CircularProgressIndicator(),
+          const CircularProgressIndicator(
+            color: MyColors.primary,
+          ),
           if (message != null) ...[
             const SizedBox(height: 16),
             Text(
               message!,
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: const TextStyle(
+                color: MyColors.textSecondary,
+                fontSize: 14,
+              ),
               textAlign: TextAlign.center,
             ),
           ],
@@ -49,16 +55,19 @@ class ErrorWidget extends StatelessWidget {
             Icon(
               Icons.error_outline,
               size: 64,
-              color: Colors.red[300],
+              color: MyColors.dead,
             ),
             const SizedBox(height: 16),
             Text(
               message,
-              style: Theme.of(context).textTheme.bodyLarge,
+              style: const TextStyle(
+                color: MyColors.textSecondary,
+                fontSize: 16,
+              ),
               textAlign: TextAlign.center,
             ),
             if (onRetry != null) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: 24),
               ElevatedButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh),
@@ -100,23 +109,26 @@ class EmptyStateWidget extends StatelessWidget {
             Icon(
               icon ?? Icons.inbox_outlined,
               size: 80,
-              color: Colors.grey[400],
+              color: MyColors.textMuted,
             ),
             const SizedBox(height: 24),
             Text(
               title,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: MyColors.textPrimary,
+              ),
               textAlign: TextAlign.center,
             ),
             if (subtitle != null) ...[
               const SizedBox(height: 8),
               Text(
                 subtitle!,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Colors.grey[600],
-                    ),
+                style: const TextStyle(
+                  color: MyColors.textSecondary,
+                  fontSize: 14,
+                ),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -144,7 +156,10 @@ class PaginationLoadingWidget extends StatelessWidget {
     return const Padding(
       padding: EdgeInsets.all(16),
       child: Center(
-        child: CircularProgressIndicator(strokeWidth: 2),
+        child: CircularProgressIndicator(
+          strokeWidth: 2,
+          color: MyColors.primary,
+        ),
       ),
     );
   }
@@ -161,9 +176,10 @@ class PaginationEndWidget extends StatelessWidget {
       child: Center(
         child: Text(
           'No more characters',
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Colors.grey[600],
-              ),
+          style: const TextStyle(
+            color: MyColors.textMuted,
+            fontSize: 13,
+          ),
         ),
       ),
     );
