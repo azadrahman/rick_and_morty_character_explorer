@@ -1,3 +1,4 @@
+import 'package:character_explorer/utils/constant_values.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/character.dart';
@@ -16,7 +17,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _searchController = TextEditingController();
-  bool _showFilters = false;
 
   @override
   void initState() {
@@ -40,7 +40,10 @@ class _HomeScreenState extends State<HomeScreen> {
             _scrollController.position.maxScrollExtent - 200 &&
         !_scrollController.position.outOfRange) {
       final provider = context.read<CharacterProvider>();
-      if (!provider.isLoading && provider.hasMore && !provider.isOffline && !provider.isSearching) {
+      if (!provider.isLoading &&
+          provider.hasMore &&
+          !provider.isOffline &&
+          !provider.isSearching) {
         provider.loadMore();
       }
     }
@@ -83,7 +86,9 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: MyColors.darkBg,
       appBar: AppBar(
+        centerTitle: false,
         title: const Text('Rick & Morty Characters'),
         actions: [
           IconButton(
@@ -105,7 +110,10 @@ class _HomeScreenState extends State<HomeScreen> {
               // Filter chips row
               if (provider.hasActiveFilters)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
                   color: Colors.grey[100],
                   child: Row(
                     children: [
@@ -144,6 +152,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               // Main content
+              SizedBox(height: 16),
               Expanded(
                 child: RefreshIndicator(
                   onRefresh: () async {
@@ -167,7 +176,10 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildFilterChip({required String label, required VoidCallback onRemoved}) {
+  Widget _buildFilterChip({
+    required String label,
+    required VoidCallback onRemoved,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: Chip(
@@ -181,7 +193,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _removeFilter({String? name, String? status, String? species}) {
     final provider = context.read<CharacterProvider>();
-    
+
     if (name != null) {
       provider.searchCharacters(
         name: null,
@@ -229,8 +241,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
     if (provider.characters.isEmpty) {
       return widgets.EmptyStateWidget(
-        title: provider.hasActiveFilters 
-            ? 'No characters found' 
+        title: provider.hasActiveFilters
+            ? 'No characters found'
             : 'No characters available',
         subtitle: provider.hasActiveFilters
             ? 'Try adjusting your search or filters'
@@ -280,11 +292,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 color: Colors.orange[100],
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.wifi_off,
-                      color: Colors.orange[800],
-                      size: 20,
-                    ),
+                    Icon(Icons.wifi_off, color: Colors.orange[800], size: 20),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(

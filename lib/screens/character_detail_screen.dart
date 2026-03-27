@@ -1,3 +1,4 @@
+import 'package:character_explorer/utils/constant_values.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/models.dart';
@@ -110,6 +111,7 @@ class _CharacterDetailScreenState extends State<CharacterDetailScreen> {
     final character = _character!;
 
     return Scaffold(
+      backgroundColor: MyColors.darkBg,
       appBar: AppBar(
         title: Text(character.name),
         actions: [
@@ -132,71 +134,104 @@ class _CharacterDetailScreenState extends State<CharacterDetailScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Character Image
-            Center(
-              child: Hero(
-                tag: 'character_${character.id}',
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: Image.network(
-                    character.image,
-                    width: 200,
-                    height: 200,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        width: 200,
-                        height: 200,
-                        color: Colors.grey[300],
-                        child: const Icon(Icons.person, size: 100),
-                      );
-                    },
-                  ),
-                ),
+            Hero(
+              tag: 'character_${character.id}',
+              child: Image.network(
+                character.image,
+                width: double.infinity,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return Container(
+                    width: double.infinity,
+                    height: 300,
+                    color: Colors.grey[300],
+                    child: const Icon(Icons.person, size: 100),
+                  );
+                },
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) return child;
+                  return Container(
+                    width: double.infinity,
+                    height: 300,
+                    color: Colors.grey[300],
+                    child: Center(
+                      child: CircularProgressIndicator(
+                        value: loadingProgress.expectedTotalBytes != null
+                            ? loadingProgress.cumulativeBytesLoaded /
+                                  loadingProgress.expectedTotalBytes!
+                            : null,
+                        strokeWidth: 2,
+                      ),
+                    ),
+                  );
+                },
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 18),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Name
-                  Text(
-                    character.name,
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
+                  Center(
+                    child: Column(
+                      children: [
+                        Text(
+                          character.name,
+                          style: TextStyle(
+                            color: Colors.grey[400],
+                            fontWeight: FontWeight.bold,
+                            fontSize: 24,
+                          ),
                         ),
+                        const SizedBox(height: 8),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            _buildStatusDot(character.status),
+                            const SizedBox(width: 8),
+                            Text(
+                              character.status,
+                              style: TextStyle(color: Colors.green),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 8),
-                  // Status and Species
-                  Row(
-                    children: [
-                      _buildStatusChip(character.status),
-                      const SizedBox(width: 8),
-                      Chip(
-                        label: Text(character.species),
-                        backgroundColor: Colors.blue[100],
+
+                  const SizedBox(height: 16),
+                  // Details Section
+                  _buildSection(
+                    title: 'Details',
+                    rows: [
+                      _buildDetailRow(
+                        'Species',
+                        character.species.isEmpty
+                            ? 'Unknown'
+                            : character.species,
                       ),
+                      _buildDetailRow('Gender', character.gender),
                     ],
                   ),
-                  const SizedBox(height: 24),
-                  // Details Section
-                  _buildSectionTitle('Details'),
-                  const SizedBox(height: 8),
-                  _buildDetailRow('Gender', character.gender),
-                  _buildDetailRow('Type', character.type.isEmpty ? 'Unknown' : character.type),
-                  const Divider(height: 32),
+
+                  const SizedBox(height: 16),
                   // Origin Section
-                  _buildSectionTitle('Origin'),
-                  const SizedBox(height: 8),
-                  _buildDetailRow('Name', character.origin.name),
-                  const Divider(height: 32),
+                  _buildSection(
+                    title: 'Origin',
+                    rows: [_buildDetailRow('🌍 ${character.origin.name}', '')],
+                  ),
+
+                  const SizedBox(height: 16),
                   // Location Section
-                  _buildSectionTitle('Location'),
-                  const SizedBox(height: 8),
-                  _buildDetailRow('Name', character.location.name),
-                  const Divider(height: 32),
+                  _buildSection(
+                    title: 'Location',
+                    rows: [
+                      _buildDetailRow('🌍 ${character.location.name}', ''),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
                   // Local Edit Indicator
                   if (_localEdit != null && _localEdit!.hasEdits) ...[
                     Container(
@@ -230,13 +265,28 @@ class _CharacterDetailScreenState extends State<CharacterDetailScreen> {
     );
   }
 
-  Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+  Widget _buildSection({required String title, required List<Widget> rows}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title.toUpperCase(),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.bold,
-            color: Colors.grey[700],
+            color: Colors.grey[500],
           ),
+        ),
+        SizedBox(height: 8),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: MyColors.darkBody,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Column(children: rows),
+        ),
+      ],
     );
   }
 
@@ -245,47 +295,40 @@ class _CharacterDetailScreenState extends State<CharacterDetailScreen> {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          SizedBox(
-            width: 100,
-            child: Text(
-              '$label:',
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Colors.grey,
-              ),
+          Text(
+            label,
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Colors.grey,
             ),
           ),
-          Expanded(
-            child: Text(value),
+
+          Flexible(
+            child: Text(value, style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildStatusChip(String status) {
-    Color backgroundColor;
-    Color textColor;
-
+  Widget _buildStatusDot(String status) {
+    Color color;
     switch (status.toLowerCase()) {
       case 'alive':
-        backgroundColor = Colors.green[100]!;
-        textColor = Colors.green[800]!;
+        color = Colors.green;
         break;
       case 'dead':
-        backgroundColor = Colors.red[100]!;
-        textColor = Colors.red[800]!;
+        color = Colors.red;
         break;
       default:
-        backgroundColor = Colors.grey[300]!;
-        textColor = Colors.grey[800]!;
+        color = Colors.grey;
     }
-
-    return Chip(
-      label: Text(status),
-      backgroundColor: backgroundColor,
-      labelStyle: TextStyle(color: textColor, fontWeight: FontWeight.bold),
+    return Container(
+      width: 12,
+      height: 12,
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
     );
   }
 }
