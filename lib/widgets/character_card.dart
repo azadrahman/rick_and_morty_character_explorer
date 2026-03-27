@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../models/models.dart';
 import '../utils/constant_values.dart';
 
-/// Character card widget for displaying character info in a list
 class CharacterCard extends StatelessWidget {
   final Character character;
   final VoidCallback onTap;
@@ -30,10 +29,7 @@ class CharacterCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             gradient: LinearGradient(
-              colors: [
-                MyColors.darkCard,
-                MyColors.darkSurface,
-              ],
+              colors: [MyColors.darkCard, MyColors.darkSurface],
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
             ),
@@ -58,7 +54,11 @@ class CharacterCard extends StatelessWidget {
                           color: MyColors.darkSurface,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Icon(Icons.person, size: 40, color: MyColors.textMuted),
+                        child: const Icon(
+                          Icons.person,
+                          size: 40,
+                          color: MyColors.textMuted,
+                        ),
                       );
                     },
                     loadingBuilder: (context, child, loadingProgress) {
@@ -163,7 +163,7 @@ class CharacterCard extends StatelessWidget {
         shape: BoxShape.circle,
         boxShadow: [
           BoxShadow(
-            color: color.withOpacity(0.5),
+            color: color.withValues(alpha: 0.5),
             blurRadius: 4,
             spreadRadius: 1,
           ),

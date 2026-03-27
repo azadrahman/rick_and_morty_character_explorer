@@ -6,7 +6,6 @@ import '../providers/character_provider.dart';
 import '../widgets/widgets.dart' as widgets;
 import 'edit_character_screen.dart';
 
-/// Character detail screen showing full character information
 class CharacterDetailScreen extends StatefulWidget {
   final int characterId;
 
@@ -191,7 +190,7 @@ class _CharacterDetailScreenState extends State<CharacterDetailScreen> {
                         end: Alignment.bottomCenter,
                         colors: [
                           Colors.transparent,
-                          MyColors.darkBg.withOpacity(0.9),
+                          MyColors.darkBg.withValues(alpha: 0.9),
                         ],
                       ),
                     ),
@@ -277,7 +276,7 @@ class _CharacterDetailScreenState extends State<CharacterDetailScreen> {
                         color: MyColors.darkSurface,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: Colors.amber.withOpacity(0.5),
+                          color: Colors.amber.withValues(alpha: 0.5),
                         ),
                       ),
                       child: Row(
@@ -333,14 +332,14 @@ class _CharacterDetailScreenState extends State<CharacterDetailScreen> {
         const SizedBox(height: 12),
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: MyColors.darkCard,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: MyColors.primary.withOpacity(0.2)),
+            border: Border.all(color: MyColors.primary.withValues(alpha: 0.2)),
             boxShadow: [
               BoxShadow(
-                color: MyColors.primary.withOpacity(0.1),
+                color: MyColors.primary.withValues(alpha: 0.1),
                 blurRadius: 8,
               ),
             ],
@@ -368,7 +367,7 @@ class _CharacterDetailScreenState extends State<CharacterDetailScreen> {
           ),
           Flexible(
             child: Text(
-              value.isEmpty ? 'Unknown' : value,
+              value,
               style: const TextStyle(color: MyColors.textPrimary, fontSize: 14),
               textAlign: TextAlign.right,
             ),
@@ -398,7 +397,7 @@ class _CharacterDetailScreenState extends State<CharacterDetailScreen> {
         shape: BoxShape.circle,
         boxShadow: [
           BoxShadow(
-            color: color.withOpacity(0.6),
+            color: color.withValues(alpha: 0.6),
             blurRadius: 6,
             spreadRadius: 2,
           ),

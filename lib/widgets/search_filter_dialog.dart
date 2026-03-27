@@ -57,9 +57,7 @@ class _SearchFilterDialogState extends State<SearchFilterDialog> {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: MyColors.darkCard,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         constraints: const BoxConstraints(maxWidth: 400),
         padding: const EdgeInsets.all(20),
@@ -128,15 +126,14 @@ class _SearchFilterDialogState extends State<SearchFilterDialog> {
                     _selectedStatus = null;
                   });
                 }),
-                ..._statuses.map((status) => _buildFilterChip(
-                  status,
-                  _selectedStatus == status,
-                  () {
-                    setState(() {
-                      _selectedStatus = status;
-                    });
-                  },
-                )),
+                ..._statuses.map(
+                  (status) =>
+                      _buildFilterChip(status, _selectedStatus == status, () {
+                        setState(() {
+                          _selectedStatus = status;
+                        });
+                      }),
+                ),
               ],
             ),
             const SizedBox(height: 20),
@@ -159,15 +156,13 @@ class _SearchFilterDialogState extends State<SearchFilterDialog> {
                     _selectedSpecies = null;
                   });
                 }),
-                ..._species.map((sp) => _buildFilterChip(
-                  sp,
-                  _selectedSpecies == sp,
-                  () {
+                ..._species.map(
+                  (sp) => _buildFilterChip(sp, _selectedSpecies == sp, () {
                     setState(() {
                       _selectedSpecies = sp;
                     });
-                  },
-                )),
+                  }),
+                ),
               ],
             ),
             const SizedBox(height: 24),
@@ -217,7 +212,9 @@ class _SearchFilterDialogState extends State<SearchFilterDialog> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? MyColors.primary.withOpacity(0.3) : MyColors.darkSurface,
+          color: isSelected
+              ? MyColors.primary.withValues(alpha: 0.3)
+              : MyColors.darkSurface,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isSelected ? MyColors.primary : MyColors.darkSurface,

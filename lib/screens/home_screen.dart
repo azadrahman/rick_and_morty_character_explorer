@@ -6,7 +6,6 @@ import '../providers/character_provider.dart';
 import '../widgets/widgets.dart' as widgets;
 import 'character_detail_screen.dart';
 
-/// Home screen displaying the character list with infinite scroll
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -22,7 +21,6 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
-    // Initialize the provider
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<CharacterProvider>().initialize();
     });
@@ -117,7 +115,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   decoration: BoxDecoration(
                     color: MyColors.darkSurface,
                     border: Border(
-                      bottom: BorderSide(color: MyColors.primary.withOpacity(0.3)),
+                      bottom: BorderSide(
+                        color: MyColors.primary.withValues(alpha: 0.3),
+                      ),
                     ),
                   ),
                   child: Row(
@@ -190,11 +190,18 @@ class _HomeScreenState extends State<HomeScreen> {
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: Chip(
-        label: Text(label, style: const TextStyle(fontSize: 12, color: MyColors.textPrimary)),
-        deleteIcon: const Icon(Icons.close, size: 16, color: MyColors.textSecondary),
+        label: Text(
+          label,
+          style: const TextStyle(fontSize: 12, color: MyColors.textPrimary),
+        ),
+        deleteIcon: const Icon(
+          Icons.close,
+          size: 16,
+          color: MyColors.textSecondary,
+        ),
         onDeleted: onRemoved,
-        backgroundColor: MyColors.primary.withOpacity(0.3),
-        side: BorderSide(color: MyColors.primary.withOpacity(0.5)),
+        backgroundColor: MyColors.primary.withValues(alpha: 0.3),
+        side: BorderSide(color: MyColors.primary.withValues(alpha: 0.5)),
       ),
     );
   }
@@ -303,7 +310,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 decoration: BoxDecoration(
                   color: MyColors.darkSurface,
                   border: Border(
-                    bottom: BorderSide(color: Colors.orange.withOpacity(0.5)),
+                    bottom: BorderSide(
+                      color: Colors.orange.withValues(alpha: 0.5),
+                    ),
                   ),
                 ),
                 child: Row(
